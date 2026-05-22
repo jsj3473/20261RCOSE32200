@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# To-Do app local data
+tasks.json
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
