@@ -26,6 +26,9 @@ def cmd_list(args):
             continue
         print(task)
 
+    done = sum(1 for t in tasks if t.done)
+    print(f"\n{done}/{len(tasks)} completed")
+
 
 def cmd_done(args):
     tasks = storage.load_tasks()
