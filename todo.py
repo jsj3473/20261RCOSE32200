@@ -16,6 +16,17 @@ def cmd_add(args):
     print(f"Added task #{task_id}: {args.title}")
 
 
+def cmd_list(args):
+    tasks = storage.load_tasks()
+    if not tasks:
+        print("No tasks yet. Add one with: todo.py add \"...\"")
+        return
+    for task in tasks:
+        if args.pending and task.done:
+            continue
+        print(task)
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description="A small To-Do list manager.")
     sub = parser.add_subparsers(dest="command")
@@ -23,6 +34,12 @@ def build_parser():
     p_add = sub.add_parser("add", help="add a new task")
     p_add.add_argument("title", help="task description")
     p_add.set_defaults(func=cmd_add)
+
+    p_list = sub.add_parser("list", help="list tasks")
+    p_list.add_argument(
+        "--pending", action="store_true", help="show only unfinished tasks"
+    )
+    p_list.set_defaults(func=cmd_list)
 
     return parser
 
