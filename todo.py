@@ -27,6 +27,17 @@ def cmd_list(args):
         print(task)
 
 
+def cmd_done(args):
+    tasks = storage.load_tasks()
+    for task in tasks:
+        if task.id == args.id:
+            task.done = True
+            storage.save_tasks(tasks)
+            print(f"Completed task #{task.id}: {task.title}")
+            return
+    print(f"No task with id #{args.id}", file=sys.stderr)
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description="A small To-Do list manager.")
     sub = parser.add_subparsers(dest="command")
@@ -40,6 +51,10 @@ def build_parser():
         "--pending", action="store_true", help="show only unfinished tasks"
     )
     p_list.set_defaults(func=cmd_list)
+
+    p_done = sub.add_parser("done", help="mark a task as completed")
+    p_done.add_argument("id", type=int, help="task id")
+    p_done.set_defaults(func=cmd_done)
 
     return parser
 
